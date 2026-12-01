@@ -1,7 +1,6 @@
-# Advent of Code — Single-Year Template
+# [Advent of Code](https://adventofcode.com/) — 2026
 
-Template repository for one year of [Advent of Code](https://adventofcode.com/).
-Create a new repo from this template each year. Every solution lives in its
+Every solution lives in its
 own directory under `days/`, named `day-NN-<lang>-vN` (`days/day-01-rust-v1`,
 `days/day-01-rust-v2`, `days/day-01-zig-v1`, …), so a day can be solved more
 than once, in the same language or another one. Every solution exposes the
@@ -80,11 +79,11 @@ Languages: `rust`, `go`, `python`, `ts`, `php`, `csharp`, `fsharp`, `zig` (see t
 Each solution directory (`days/day-NN-<lang>-vN`: two-digit day, template
 name, version starting at 1) has a `justfile` with the same recipes:
 
-| Recipe | Behavior |
-|---|---|
-| `just run <part>` | Solve part 1 or 2 against `input.txt`, print the answer |
-| `just test` | Language-native tests against `example1.txt`/`example2.txt` |
-| `just build` | Produce an optimized artifact (no-op where not applicable) |
+| Recipe               | Behavior                                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `just run <part>`    | Solve part 1 or 2 against `input.txt`, print the answer                                                             |
+| `just test`          | Language-native tests against `example1.txt`/`example2.txt`                                                         |
+| `just build`         | Produce an optimized artifact (no-op where not applicable)                                                          |
 | `just bench [flags]` | Build, then time `process()` in-process for both parts (+ hyperfine wall time when installed), writing `bench.json` |
 
 The solution executable takes the part number as its only argument
@@ -150,55 +149,6 @@ locally and committed together with `benchmarks.json`.
 Run `just update-templates` to pull the latest language templates, then commit
 the changed `toolkit` pointer. Dependabot also opens a PR when the
 templates repo moves.
-
-## Migrating an existing year repo to toolkit v5
-
-The `lang-templates` submodule became `toolkit` (the `aoc-toolkit` repo), and
-its Python scripts became one CLI, `aoc-toolkit`, run through uv. A year repo
-on lang-templates v3/v4 is migrated once:
-
-1. Rename and move the submodule to the tag:
-   `git mv lang-templates toolkit`, set `url` in `.gitmodules` to
-   `https://github.com/cg-homelab/aoc-toolkit.git`, then
-   `git submodule sync && git -C toolkit fetch --tags && git -C toolkit checkout v5.0.0 && git add .gitmodules toolkit`.
-2. Replace the root `justfile` and `.github/workflows/ci.yml` with the ones
-   from this template repo (keep any local additions, such as the Windows
-   `set windows-shell` line).
-3. In every `days/*/justfile`, replace line 4 (the `scripts` variable) with
-   `toolkit := env("AOC_TOOLKIT", "../../toolkit")` and the `bench` recipe
-   body with the `uv run` line; copy both from
-   `toolkit/templates/<lang>/justfile` with `__NAME__` replaced by the
-   solution's directory name.
-4. Install [uv](https://docs.astral.sh/uv/) if you do not have it; it is now
-   required for every language.
-5. Run `just test-all`, then `just bench-all`, and commit.
-
-## Migrating an existing year repo to lang-templates v3
-
-lang-templates v3.0.0 moved the scripts into the submodule and replaced the
-hyperfine-only `bench.md` with in-process benchmarking. A year repo created
-from an older version of this template is migrated once:
-
-1. Move the submodule to the tag and stage it:
-   `git -C lang-templates fetch --tags && git -C lang-templates checkout v3.0.0 && git add lang-templates`.
-2. Replace the root `justfile`, `.gitignore` and `.github/workflows/ci.yml`
-   with the ones from this template repo (keep any local additions, such as
-   the Windows `set windows-shell` line).
-3. Delete the old scripts, which now live in the submodule: `git rm -r scripts/`.
-4. Give each existing solution the v3 bench mode. Either re-scaffold
-   (`just new-day 3 rust` makes `day-03-rust-v2`; move your part code into it
-   and delete the old directory), or hand-port it from
-   `lang-templates/templates/<lang>/`: copy the template `justfile` with
-   `__NAME__` replaced by the solution's directory name, copy the harness file
-   (for example `bench.py` or `src/bench.rs`) with `__NAME__` and `__DAY__`
-   replaced the same way, and add the `bench` dispatch from the template's
-   main file (F#: also list `Bench.fs` before `Program.fs` in the `.fsproj`).
-5. Run `just bench-all` once. Benchmarks are now aggregated into
-   `benchmarks.json` (committed, with `benchmarks.md` rendered from it), and
-   the old v3 `benchmarks.md` sections cannot be imported, so every solution
-   has to be re-benchmarked. A leftover `bench.md` without a `bench.json`
-   makes the aggregation print a warning; delete those files
-   (`rm days/*/bench.md`) once every solution is migrated.
 
 ## Adding a language
 
