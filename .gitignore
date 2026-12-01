@@ -1,3 +1,4 @@
+.idea
 .codegraph
 # Puzzle inputs — AoC asks that these are not republished
 /days/*/input.txt
@@ -25,4 +26,5 @@
 /days/**/zig-out/
 
 # macOS
+tmp/
 .DS_Store
