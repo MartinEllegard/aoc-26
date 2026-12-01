@@ -1,0 +1,4 @@
+[submodule "toolkit"]
+	path = toolkit
+	branch = main
+	url = https://github.com/cg-homelab/aoc-toolkit.git
