@@ -14,3 +14,4 @@ let ``part1 example`` () =
 [<Fact>]
 let ``part2 example`` () =
     Assert.Equal("103", Part2.solve (example "example2.txt"))
+

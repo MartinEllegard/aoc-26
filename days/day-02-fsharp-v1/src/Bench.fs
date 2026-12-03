@@ -47,11 +47,13 @@ let private elapsedNs (t0: int64) : int64 =
 
 let private measure (part: string) (path: string) (budgetNs: int64) (minIter: int) (maxIter: int) : int =
     let solve: string -> string = if part = "1" then Part1.solve else Part2.solve
+
     let input =
         try
             Some(File.ReadAllText path)
         with _ ->
             None
+
     match input with
     | None ->
         Console.Error.WriteLine("bench: cannot read " + path)
@@ -65,31 +67,47 @@ let private measure (part: string) (path: string) (budgetNs: int64) (minIter: in
         let mutable failed = false
         let mutable i = 0
         let tLoop = Stopwatch.GetTimestamp()
+
         while not failed && (i < minIter || (i < maxIter && elapsedNs tLoop < budgetNs)) do
             let t0 = Stopwatch.GetTimestamp()
             let answer = call solve input
             ns.[i] <- elapsedNs t0
             checksum <- checksum + int64 answer.Length
+
             if isNull first then
                 first <- answer
             elif not (String.Equals(answer, first, StringComparison.Ordinal)) then
                 Console.Error.WriteLine(
-                    "bench: answer mismatch at iteration " + string i
-                    + ": got \"" + answer + "\", want \"" + first + "\"")
+                    "bench: answer mismatch at iteration "
+                    + string i
+                    + ": got \""
+                    + answer
+                    + "\", want \""
+                    + first
+                    + "\""
+                )
+
                 failed <- true
+
             i <- i + 1
+
         GC.KeepAlive(box checksum)
+
         if failed then
             1
         else
-            use out = new StreamWriter(Console.OpenStandardOutput(), UTF8Encoding(false), 65536, AutoFlush = false)
+            use out =
+                new StreamWriter(Console.OpenStandardOutput(), UTF8Encoding(false), 65536, AutoFlush = false)
+
             for k in 0 .. i - 1 do
                 out.Write(ns.[k].ToString(CultureInfo.InvariantCulture))
                 out.Write('\n')
+
             if i > 0 then
                 out.Write("answer " + string (Encoding.UTF8.GetByteCount first) + "\n")
                 out.Write(first)
                 out.Write('\n')
+
             out.Write("done\n")
             out.Flush()
             Console.In.ReadLine() |> ignore
@@ -99,8 +117,7 @@ let run (args: string[]) : int =
     match args with
     | [| ("1" | "2") as part; path; budgetArg; minArg; maxArg |] ->
         match parseInt64 budgetArg, parseInt64 minArg, parseInt64 maxArg with
-        | Some budget, Some minIter, Some maxIter
-            when minIter <= maxIter && maxIter <= int64 Int32.MaxValue ->
+        | Some budget, Some minIter, Some maxIter when minIter <= maxIter && maxIter <= int64 Int32.MaxValue ->
             measure part path budget (int minIter) (int maxIter)
         | _ -> usageError ()
     | _ -> usageError ()

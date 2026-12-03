@@ -12,7 +12,7 @@ toolkit := 'uv run --quiet --frozen --no-dev --project "' + AOC_TOOLKIT + '" aoc
 
 # Layout of benchmarks.md: single (one ranked table) or ranking (one table per day and part).
 # Override per call: just tablemode=ranking bench 3
-tablemode := "single"
+tablemode := "ranking"
 
 # List available recipes
 default:

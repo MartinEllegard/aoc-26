@@ -21,7 +21,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="Shared.fs" />
     <Compile Include="Part1.fs" />
     <Compile Include="Part2.fs" />
     <Compile Include="Bench.fs" />
