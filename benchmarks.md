@@ -21,14 +21,16 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 | Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | `day-02-fsharp-v2` | 2.25 µs | 1.00× | 2.00 µs | 2.25 µs ± 222 ns | 2.79 µs | 99900 | 6.39 MiB | 3.12 ms ± 162 µs |
-| 2 | `day-02-fsharp-v1` | 6.83 µs | 3.04× | 6.04 µs | 7.07 µs ± 3.49 µs | 8.62 µs | 99900 | 8.72 MiB | 3.28 ms ± 478 µs |
+| 2 | `day-02-go-v1` | 2.33 µs | 1.04× | 2.12 µs | 2.39 µs ± 305 ns | 3.42 µs | 99900 | 688 KiB | 1.98 ms ± 198 µs |
+| 3 | `day-02-fsharp-v1` | 6.83 µs | 3.04× | 6.04 µs | 7.07 µs ± 3.49 µs | 8.62 µs | 99900 | 8.72 MiB | 3.28 ms ± 478 µs |
 
 ## Day 02, part 2
 
 | Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | `day-02-fsharp-v2` | 2.00 µs | 1.00× | 1.88 µs | 2.03 µs ± 268 ns | 2.75 µs | 99900 | 8.47 MiB | 3.10 ms ± 160 µs |
-| 2 | `day-02-fsharp-v1` | 7.54 µs | 3.77× | 6.79 µs | 7.63 µs ± 1.14 µs | 9.50 µs | 99900 | 8.67 MiB | 3.12 ms ± 267 µs |
+| 2 | `day-02-go-v1` | 2.04 µs | 1.02× | 1.92 µs | 2.09 µs ± 236 ns | 2.75 µs | 99900 | 704 KiB | 2.01 ms ± 336 µs |
+| 3 | `day-02-fsharp-v1` | 7.54 µs | 3.77× | 6.79 µs | 7.63 µs ± 1.14 µs | 9.50 µs | 99900 | 8.67 MiB | 3.12 ms ± 267 µs |
 
 ## Runs
 
@@ -36,3 +38,4 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 - `day-01-rust-v2`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit b8700c9 (dirty)
 - `day-02-fsharp-v1`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit b8700c9 (dirty)
 - `day-02-fsharp-v2`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit b8700c9 (dirty)
+- `day-02-go-v1`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit cdb1340
