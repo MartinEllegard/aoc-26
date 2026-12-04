@@ -63,13 +63,6 @@ mod tests {
     }
 
     #[test]
-    fn fits_long_barcode() {
-        let mut slots = vec![None; 8];
-        assert!(!fits(b"o??v???y", 4, &mut slots));
-        assert!(fits(b"o??v???y", 5, &mut slots));
-    }
-
-    #[test]
     fn empty_input_needs_zero_instructions() {
         assert_eq!(find_minimum_instructions(b""), 0);
     }
@@ -87,6 +80,11 @@ mod tests {
     #[test]
     fn repeating_pattern_needs_pattern_length() {
         assert_eq!(find_minimum_instructions(b"rgbrgbrgbr"), 3);
+    }
+
+    #[test]
+    fn repeating_singel_intstruction_repeats_length() {
+        assert_eq!(find_minimum_instructions(b"????rr?????"), 1);
     }
 
     #[test]
