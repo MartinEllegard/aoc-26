@@ -37,14 +37,30 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 | Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | `day-03-rust-v2` | 6.75 µs | 1.00× | 6.25 µs | 6.93 µs ± 764 ns | 10.6 µs | 99900 | 96.0 KiB | 1.55 ms ± 99.2 µs |
-| 2 | `day-03-rust-v1` | 51.4 µs | 7.62× | 50.2 µs | 53.1 µs ± 4.41 µs | 74.6 µs | 18606 | 192 KiB | 1.61 ms ± 97.0 µs |
+| 2 | `day-03-rust-v3` | 17.4 µs | 2.57× | 17.0 µs | 17.7 µs ± 1.11 µs | 23.6 µs | 56298 | 288 KiB | 1.61 ms ± 202 µs |
+| 3 | `day-03-rust-v1` | 51.4 µs | 7.62× | 50.2 µs | 53.1 µs ± 4.41 µs | 74.6 µs | 18606 | 192 KiB | 1.61 ms ± 97.0 µs |
+| 4 | `day-03-fsharp-v1` | 12.4 ms | 1842× | 10.0 ms | 12.1 ms ± 809 µs | 13.1 ms | 75 | 8.83 MiB | 16.8 ms ± 529 µs |
 
 ## Day 03, part 2
 
 | Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | `day-03-rust-v2` | 118 µs | 1.00× | 109 µs | 144 µs ± 326 µs | 422 µs | 6866 | 96.0 KiB | 1.95 ms ± 825 µs |
-| 2 | `day-03-rust-v1` | 4.25 ms | 36.1× | 4.20 ms | 4.31 ms ± 129 µs | 4.64 ms | 210 | 128 KiB | 6.01 ms ± 326 µs |
+| 2 | `day-03-rust-v3` | 1.08 ms | 9.20× | 1.05 ms | 1.10 ms ± 44.6 µs | 1.26 ms | 821 | 224 KiB | 3.05 ms ± 104 µs |
+| 3 | `day-03-rust-v1` | 4.25 ms | 36.1× | 4.20 ms | 4.31 ms ± 129 µs | 4.64 ms | 210 | 128 KiB | 6.01 ms ± 326 µs |
+| 4 | `day-03-fsharp-v1` | 89.5 ms | 761× | 87.4 ms | 90.0 ms ± 1.86 ms | 94.4 ms | 11 | 8.92 MiB | 94.8 ms ± 1.51 ms |
+
+## Day 04, part 1
+
+| Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
+|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `day-04-rust-v1` | 101 µs | 1.00× | 100 µs | 103 µs ± 4.58 µs | 125 µs | 9618 | 64.0 KiB | 1.75 ms ± 142 µs |
+
+## Day 04, part 2
+
+| Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
+|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `day-04-rust-v1` | 1.61 ms | 1.00× | 1.59 ms | 1.63 ms ± 37.6 µs | 1.75 ms | 553 | 272 KiB | 3.35 ms ± 545 µs |
 
 ## Runs
 
@@ -53,5 +69,8 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 - `day-02-fsharp-v1`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit 171cbc6
 - `day-02-fsharp-v2`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit 171cbc6
 - `day-02-go-v1`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit 171cbc6
+- `day-03-fsharp-v1`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit ccb00a4
 - `day-03-rust-v1`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit 171cbc6
 - `day-03-rust-v2`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit 171cbc6
+- `day-03-rust-v3`: benchmarked 2026-12-03 on Apple M3 Pro, macOS 27.2 (arm64), commit ccb00a4
+- `day-04-rust-v1`: benchmarked 2026-12-04 on Apple M3 Pro, macOS 27.2 (arm64), commit 4cf9260

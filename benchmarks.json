@@ -316,6 +316,69 @@
         "os": "macOS 27.2 (arm64)"
       }
     },
+    "day-03-fsharp-v1": {
+      "benched_at": "2026-12-03T18:12:31+00:00",
+      "commit": "ccb00a4",
+      "parts": [
+        {
+          "iterations": 75,
+          "ns": {
+            "max": 13147667,
+            "mean": 12096140.573333334,
+            "median": 12436583,
+            "min": 10000667,
+            "p99": 13147667,
+            "stddev": 809204.1129153131
+          },
+          "part": 1,
+          "rss_baseline_bytes": 8585216,
+          "rss_delta_bytes": 9256960,
+          "rss_peak_bytes": 17842176,
+          "wall": {
+            "max_s": 0.019321541,
+            "mean_s": 0.016768373405555564,
+            "median_s": 0.016648250500000003,
+            "min_s": 0.015684125,
+            "runs": 180,
+            "stddev_s": 0.0005287246964898739
+          },
+          "warmup": 8
+        },
+        {
+          "iterations": 11,
+          "ns": {
+            "max": 94358583,
+            "mean": 89960318.18181819,
+            "median": 89524000,
+            "min": 87385125,
+            "p99": 94358583,
+            "stddev": 1858944.6779334138
+          },
+          "part": 2,
+          "rss_baseline_bytes": 8601600,
+          "rss_delta_bytes": 9355264,
+          "rss_peak_bytes": 17956864,
+          "wall": {
+            "max_s": 0.099029583,
+            "mean_s": 0.09478268274193549,
+            "median_s": 0.094784166,
+            "min_s": 0.09223220900000001,
+            "runs": 31,
+            "stddev_s": 0.001510989805966603
+          },
+          "warmup": 1
+        }
+      ],
+      "settings": {
+        "max_iterations": 100000,
+        "min_iterations": 10,
+        "time": 1.0
+      },
+      "system": {
+        "cpu": "Apple M3 Pro",
+        "os": "macOS 27.2 (arm64)"
+      }
+    },
     "day-03-rust-v1": {
       "benched_at": "2026-12-03T17:43:19+00:00",
       "commit": "171cbc6",
@@ -430,6 +493,132 @@
             "stddev_s": 0.0008252047016255866
           },
           "warmup": 100
+        }
+      ],
+      "settings": {
+        "max_iterations": 100000,
+        "min_iterations": 10,
+        "time": 1.0
+      },
+      "system": {
+        "cpu": "Apple M3 Pro",
+        "os": "macOS 27.2 (arm64)"
+      }
+    },
+    "day-03-rust-v3": {
+      "benched_at": "2026-12-03T17:59:29+00:00",
+      "commit": "ccb00a4",
+      "parts": [
+        {
+          "iterations": 56298,
+          "ns": {
+            "max": 57542,
+            "mean": 17671.910902696367,
+            "median": 17375.0,
+            "min": 17041,
+            "p99": 23584,
+            "stddev": 1111.6194894160756
+          },
+          "part": 1,
+          "rss_baseline_bytes": 2768896,
+          "rss_delta_bytes": 294912,
+          "rss_peak_bytes": 3063808,
+          "wall": {
+            "max_s": 0.005178625,
+            "mean_s": 0.0016075686746166978,
+            "median_s": 0.001573542,
+            "min_s": 0.001447125,
+            "runs": 1761,
+            "stddev_s": 0.00020214888534971425
+          },
+          "warmup": 100
+        },
+        {
+          "iterations": 821,
+          "ns": {
+            "max": 1392416,
+            "mean": 1097520.5822168088,
+            "median": 1081791,
+            "min": 1046125,
+            "p99": 1256625,
+            "stddev": 44624.223951955384
+          },
+          "part": 2,
+          "rss_baseline_bytes": 2752512,
+          "rss_delta_bytes": 229376,
+          "rss_peak_bytes": 2981888,
+          "wall": {
+            "max_s": 0.0039022080000000003,
+            "mean_s": 0.0030494542494669498,
+            "median_s": 0.003016896,
+            "min_s": 0.002902167,
+            "runs": 938,
+            "stddev_s": 0.00010363801730771632
+          },
+          "warmup": 91
+        }
+      ],
+      "settings": {
+        "max_iterations": 100000,
+        "min_iterations": 10,
+        "time": 1.0
+      },
+      "system": {
+        "cpu": "Apple M3 Pro",
+        "os": "macOS 27.2 (arm64)"
+      }
+    },
+    "day-04-rust-v1": {
+      "benched_at": "2026-12-04T13:49:13+00:00",
+      "commit": "4cf9260",
+      "parts": [
+        {
+          "iterations": 9618,
+          "ns": {
+            "max": 144166,
+            "mean": 102500.54398003743,
+            "median": 100958.0,
+            "min": 100208,
+            "p99": 125000,
+            "stddev": 4579.6072496308025
+          },
+          "part": 1,
+          "rss_baseline_bytes": 2752512,
+          "rss_delta_bytes": 65536,
+          "rss_peak_bytes": 2818048,
+          "wall": {
+            "max_s": 0.003517417,
+            "mean_s": 0.0017496255027124787,
+            "median_s": 0.001721167,
+            "min_s": 0.0015887920000000001,
+            "runs": 1659,
+            "stddev_s": 0.000142191791267153
+          },
+          "warmup": 100
+        },
+        {
+          "iterations": 553,
+          "ns": {
+            "max": 1862584,
+            "mean": 1626308.7631103075,
+            "median": 1612000,
+            "min": 1585625,
+            "p99": 1754666,
+            "stddev": 37638.33017639508
+          },
+          "part": 2,
+          "rss_baseline_bytes": 2768896,
+          "rss_delta_bytes": 278528,
+          "rss_peak_bytes": 3047424,
+          "wall": {
+            "max_s": 0.009493875,
+            "mean_s": 0.003352037167231642,
+            "median_s": 0.003227708,
+            "min_s": 0.0030649170000000003,
+            "runs": 885,
+            "stddev_s": 0.0005445358910709414
+          },
+          "warmup": 61
         }
       ],
       "settings": {
