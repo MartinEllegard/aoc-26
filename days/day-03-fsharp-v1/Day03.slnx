@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Day03.fsproj" />
+  <Project Path="tests/Day03.Tests.fsproj" />
+</Solution>
