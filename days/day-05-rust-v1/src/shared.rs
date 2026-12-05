@@ -21,26 +21,26 @@ impl ButtonOperation {
                 let a = self.number.unwrap() as u64;
                 let digits = a.checked_ilog10().unwrap_or(0) + 1;
                 value * 10u64.pow(digits) + a
-            },
+            }
             Operations::Multiply => {
                 let a = self.number.unwrap() as u64;
                 value * a
-            },
+            }
             Operations::Divide => {
                 let a = self.number.unwrap() as u64;
                 value / a
-            },
+            }
             Operations::Replace => {
                 let a = self.number.unwrap().to_string();
                 let b = self.number2.unwrap().to_string();
-                value.to_string().replace(a.as_str(), b.as_str()).parse().unwrap()
-            },
-            Operations::Octal => {
-                format!("{:o}", value).parse().unwrap()
-            },
-            Operations::Backspace => {
-                value / 10
-            },
+                value
+                    .to_string()
+                    .replace(a.as_str(), b.as_str())
+                    .parse()
+                    .unwrap()
+            }
+            Operations::Octal => format!("{:o}", value).parse().unwrap(),
+            Operations::Backspace => value / 10,
         }
     }
 }
@@ -61,7 +61,7 @@ fn parse_button(input: &str) -> ButtonOperation {
             number: Some(s.replace('/', "").parse().unwrap()),
             number2: None,
         },
-        s if s.contains('o') => ButtonOperation{
+        s if s.contains('o') => ButtonOperation {
             operation: Operations::Octal,
             number: None,
             number2: None,
@@ -73,20 +73,16 @@ fn parse_button(input: &str) -> ButtonOperation {
                 number: Some(a.parse().unwrap()),
                 number2: Some(b.parse().unwrap()),
             }
+        }
+        s if s.contains('b') => ButtonOperation {
+            operation: Operations::Backspace,
+            number: None,
+            number2: None,
         },
-        s if s.contains('b') => {
-            ButtonOperation {
-                operation: Operations::Backspace,
-                number: None,
-                number2: None,
-            }
-        },
-        _ => {
-            ButtonOperation {
-                operation: Operations::Append,
-                number: Some(operation.parse().unwrap()),
-                number2: None,
-            }
+        _ => ButtonOperation {
+            operation: Operations::Append,
+            number: Some(operation.parse().unwrap()),
+            number2: None,
         },
     }
 }
@@ -111,7 +107,9 @@ pub(crate) fn find_possible_number(
     let mut frontier = vec![base];
 
     for _ in 0..max_presses {
-        if frontier.is_empty() { break; }
+        if frontier.is_empty() {
+            break;
+        }
         let mut next = Vec::new();
         for &value in &frontier {
             for button in buttons {
