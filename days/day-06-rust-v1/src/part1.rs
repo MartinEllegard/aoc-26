@@ -1,5 +1,25 @@
-use crate::shared::{build_graph, parse_edges, peel};
+use std::collections::HashSet;
+use crate::shared::{build_graph, parse_edges, Graph};
 
+fn peel(graph: &Graph) -> Graph {
+    let survivors: HashSet<u32> = graph
+        .iter()
+        .filter(|(_, neighbors)| neighbors.len() == 4)
+        .map(|(id, _)| *id)
+        .collect();
+
+    survivors
+        .iter()
+        .map(|id| {
+            let neighbors = graph[id]
+                .iter()
+                .copied()
+                .filter(|n| survivors.contains(n))
+                .collect();
+            (*id, neighbors)
+        })
+        .collect()
+}
 pub fn process(input: &str) -> String {
     let graph = build_graph(parse_edges(input));
 
