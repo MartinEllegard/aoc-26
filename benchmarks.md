@@ -78,13 +78,15 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 
 | Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `day-06-rust-v1` | 1.98 ms | 1.00× | 1.91 ms | 1.98 ms ± 33.7 µs | 2.06 ms | 452 | 896 KiB | 3.70 ms ± 144 µs |
+| 1 | `day-06-rust-v2` | 65.3 µs | 1.00× | 64.9 µs | 66.3 µs ± 3.01 µs | 80.1 µs | 14930 | 336 KiB | 1.65 ms ± 102 µs |
+| 2 | `day-06-rust-v1` | 1.98 ms | 30.3× | 1.91 ms | 1.98 ms ± 33.7 µs | 2.06 ms | 452 | 896 KiB | 3.70 ms ± 144 µs |
 
 ## Day 06, part 2
 
 | Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `day-06-rust-v1` | 1.96 ms | 1.00× | 1.93 ms | 1.99 ms ± 104 µs | 2.58 ms | 452 | 960 KiB | 3.77 ms ± 313 µs |
+| 1 | `day-06-rust-v2` | 76.0 µs | 1.00× | 75.2 µs | 79.1 µs ± 7.38 µs | 101 µs | 12517 | 480 KiB | 1.65 ms ± 108 µs |
+| 2 | `day-06-rust-v1` | 1.96 ms | 25.8× | 1.93 ms | 1.99 ms ± 104 µs | 2.58 ms | 452 | 960 KiB | 3.77 ms ± 313 µs |
 
 ## Runs
 
@@ -100,3 +102,4 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 - `day-04-rust-v1`: benchmarked 2026-12-04 on Apple M3 Pro, macOS 27.2 (arm64), commit 4cf9260
 - `day-05-rust-v1`: benchmarked 2026-12-05 on Apple M3 Pro, macOS 27.2 (arm64), commit 6414f9a
 - `day-06-rust-v1`: benchmarked 2026-12-06 on Apple M3 Pro, macOS 27.2 (arm64), commit 371c80f
+- `day-06-rust-v2`: benchmarked 2026-12-06 on Apple M3 Pro, macOS 27.2 (arm64), commit 2870f31
