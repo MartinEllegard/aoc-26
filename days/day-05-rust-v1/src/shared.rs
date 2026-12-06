@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-pub(crate) enum Operations {
+enum Operations {
     // x = is a number
     Append,    //[x]
     Multiply,  //[*x]
@@ -9,11 +9,13 @@ pub(crate) enum Operations {
     Octal,     // [oct]
     Backspace, // [bksp]
 }
+
 pub(crate) struct ButtonOperation {
     operation: Operations,
     number: Option<u16>,
     number2: Option<u16>,
 }
+
 impl ButtonOperation {
     fn apply(&self, value: u64) -> u64 {
         match self.operation {
@@ -48,8 +50,6 @@ impl ButtonOperation {
 fn parse_button(input: &str) -> ButtonOperation {
     let operation = input.replace("[", "").replace("]", "");
 
-    // let count = input.len();
-    // if count < 3 && count > 6 {panic!("Input is incorrect")}
     match operation {
         s if s.contains('*') => ButtonOperation {
             operation: Operations::Multiply,
