@@ -11,6 +11,19 @@ the task-runner wrapper never affect the numbers. When
 [hyperfine](https://github.com/sharkdp/hyperfine) is installed it adds the
 whole-process wall time as an extra column.
 
+## Current progress on M3 Pro
+
+| Day       | Fastest solution   |    Part 1 |    Part 2 |    Day total |
+| --------- | ------------------ | --------: | --------: | -----------: |
+| 1         | `day-01-rust-v2`   |   1.67 µs |   1.58 µs |      3.25 µs |
+| 2         | `day-02-fsharp-v2` |   2.08 µs |   1.96 µs |      4.04 µs |
+| 3         | `day-03-rust-v2`   |   6.75 µs | 117.00 µs |    123.75 µs |
+| 4         | `day-04-rust-v1`   |  96.00 µs |  1.609 ms |     1.705 ms |
+| 5         | `day-05-rust-v1`   |   5.46 µs |  1.496 ms |     1.501 ms |
+| 6         | `day-06-rust-v2`   |  65.42 µs |  81.62 µs |    147.04 µs |
+| 7         | `day-07-rust-v1`   | 146.50 µs |  4.700 ms |     4.847 ms |
+| **Total** |                    |           |           | **8.331 ms** |
+
 ## Getting started
 
 Clone with `git clone --recurse-submodules <url>`, or run
