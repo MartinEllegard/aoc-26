@@ -1,0 +1,4 @@
+A is at 0,0
+B is at 6,12
+X is between A and Q
+Q is between X and B
