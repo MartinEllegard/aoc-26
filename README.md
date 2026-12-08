@@ -25,6 +25,41 @@ whole-process wall time as an extra column.
 | 8         | `day-08-go-v1`     |   0.29 µs |   0.54 µs |      0.83 µs |
 | **Total** |                    |           |           | **6.111 ms** |
 
+## Complexity
+
+Big O of every solution, with the in-process median times from
+`benchmarks.json`. Each solution directory has a `BIGO.md` that explains its
+row. Where Space shows two values, they are part 1 / part 2.
+
+| Solution           | Part 1 time           | Part 2 time           | Space           | Part 1 median | Part 2 median |
+| ------------------ | --------------------- | --------------------- | --------------- | ------------: | ------------: |
+| `day-01-rust-v1`   | O(n + u log u)        | O(n + u log u)        | O(u)            |       34.5 µs |       30.8 µs |
+| `day-01-rust-v2`   | O(n)                  | O(n)                  | O(1)            |       1.67 µs |       1.58 µs |
+| `day-02-fsharp-v1` | O(n)                  | O(n)                  | O(n)            |       6.29 µs |       7.13 µs |
+| `day-02-fsharp-v2` | O(n)                  | O(n)                  | O(1)            |       2.08 µs |       1.96 µs |
+| `day-02-go-v1`     | O(n)                  | O(n)                  | O(1)            |       2.38 µs |       2.00 µs |
+| `day-03-fsharp-v1` | O(C + T²)             | O(C + T²)             | O(T)            |       12.0 ms |       82.4 ms |
+| `day-03-rust-v1`   | O(C + T · n)          | O(C + T · n²)         | O(H)            |       50.4 µs |       4.22 ms |
+| `day-03-rust-v2`   | O(C + T · n / 64)     | O(C + T · n² / 64)    | O(C / 64) words |       6.75 µs |        117 µs |
+| `day-03-rust-v3`   | O(C + Σ tᵣ²)          | O(C + T²)             | O(T + H)        |       17.3 µs |       1.10 ms |
+| `day-04-rust-v1`   | O(Σ mᵢ · pᵢ)          | O(M · p), worst O(M²) | O(m) / O(M)     |       96.0 µs |       1.61 ms |
+| `day-05-rust-v1`   | O(Bᵏ · d)             | O(V · B)              | O(Bᵏ) / O(V)    |       5.46 µs |       1.50 ms |
+| `day-06-rust-v1`   | O(V · √V)             | O(V · √V)             | O(V)            |       1.89 ms |       1.99 ms |
+| `day-06-rust-v2`   | O(V + M)              | O(V + M)              | O(M)            |       65.4 µs |       81.6 µs |
+| `day-07-rust-v1`   | O(R · D), worst O(R²) | O(R · N²)             | O(R) / O(R · N) |        143 µs |       2.48 ms |
+| `day-08-go-v1`     | O(K · log log P)      | O(K · log log P)      | O(K)            |        292 ns |        542 ns |
+
+The symbols mean different things per day:
+
+- **Day 1:** n is the line count and u the number of distinct IDs.
+- **Day 2:** n is the program length.
+- **Day 3:** C is the cell count, T the tree count, n the longer side, H the height, and tᵣ the trees in row r.
+- **Day 4:** m is one barcode's length, M the total number of colours, and p the answer for a barcode.
+- **Day 5:** B is the button count, k the press limit, V the number of displayable values, and d the digits in a value.
+- **Day 6:** V is the light count and M the size of the ID range.
+- **Day 7:** R is the rule count, N the number of distinct names, and D the depth of the longest dependency chain.
+- **Day 8:** K is the password length and P the password's end position.
+
 ## Getting started
 
 Clone with `git clone --recurse-submodules <url>`, or run
