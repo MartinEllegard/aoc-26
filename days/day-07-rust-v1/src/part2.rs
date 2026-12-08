@@ -67,7 +67,12 @@ fn reduce(matrix: &mut Matrix, name_count: usize) -> Vec<Option<usize>> {
         }
 
         let best = (pivot_row..matrix.len())
-            .max_by(|&a, &b| matrix[a][col].abs().total_cmp(&matrix[b][col].abs()))
+            .max_by(|&a, &b| {
+                matrix[a][col]
+                    .abs()
+                    .partial_cmp(&matrix[b][col].abs())
+                    .unwrap()
+            })
             .expect("range is non-empty");
         if matrix[best][col].abs() < EPSILON {
             continue;
