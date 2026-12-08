@@ -22,7 +22,8 @@ whole-process wall time as an extra column.
 | 5         | `day-05-rust-v1`   |   5.46 µs |  1.496 ms |     1.501 ms |
 | 6         | `day-06-rust-v2`   |  65.42 µs |  81.62 µs |    147.04 µs |
 | 7         | `day-07-rust-v1`   | 146.50 µs |  4.700 ms |     4.847 ms |
-| **Total** |                    |           |           | **8.331 ms** |
+| 8         | `day-08-go-v1`     |   0.29 µs |   0.54 µs |      0.83 µs |
+| **Total** |                    |           |           | **8.332 ms** |
 
 ## Getting started
 
