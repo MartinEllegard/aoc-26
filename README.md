@@ -13,17 +13,18 @@ whole-process wall time as an extra column.
 
 ## Current progress on M3 Pro
 
-| Day       | Fastest solution   |    Part 1 |    Part 2 |    Day total |
-| --------- | ------------------ | --------: | --------: | -----------: |
-| 1         | `day-01-rust-v2`   |   1.67 µs |   1.58 µs |      3.25 µs |
-| 2         | `day-02-fsharp-v2` |   2.08 µs |   1.96 µs |      4.04 µs |
-| 3         | `day-03-rust-v2`   |   6.75 µs | 117.00 µs |    123.75 µs |
-| 4         | `day-04-rust-v1`   |  96.00 µs |  1.609 ms |     1.705 ms |
-| 5         | `day-05-rust-v1`   |   5.46 µs |  1.496 ms |     1.501 ms |
-| 6         | `day-06-rust-v2`   |  65.42 µs |  81.62 µs |    147.04 µs |
-| 7         | `day-07-rust-v1`   | 143.08 µs |  2.482 ms |     2.625 ms |
-| 8         | `day-08-go-v1`     |   0.29 µs |   0.54 µs |      0.83 µs |
-| **Total** |                    |           |           | **6.111 ms** |
+| Day       | Fastest solution   |    Part 1 |    Part 2 |     Day total |
+| --------- | ------------------ | --------: | --------: | ------------: |
+| 1         | `day-01-rust-v2`   |   1.67 µs |   1.58 µs |       3.25 µs |
+| 2         | `day-02-fsharp-v2` |   2.08 µs |   1.96 µs |       4.04 µs |
+| 3         | `day-03-rust-v2`   |   6.75 µs | 117.00 µs |     123.75 µs |
+| 4         | `day-04-rust-v1`   |  96.00 µs |  1.609 ms |      1.705 ms |
+| 5         | `day-05-rust-v1`   |   5.46 µs |  1.496 ms |      1.501 ms |
+| 6         | `day-06-rust-v2`   |  65.42 µs |  81.62 µs |     147.04 µs |
+| 7         | `day-07-rust-v1`   | 143.08 µs |  2.482 ms |      2.625 ms |
+| 8         | `day-08-go-v1`     |   0.29 µs |   0.54 µs |       0.83 µs |
+| 9         | `day-09-rust-v1`   |  1.226 ms |  4.553 ms |      5.779 ms |
+| **Total** |                    |           |           | **11.890 ms** |
 
 ## Complexity
 
@@ -48,6 +49,7 @@ row. Where Space shows two values, they are part 1 / part 2.
 | `day-06-rust-v2`   | O(V + M)              | O(V + M)              | O(M)            |       65.4 µs |       81.6 µs |
 | `day-07-rust-v1`   | O(R · D), worst O(R²) | O(R · N²)             | O(R) / O(R · N) |        143 µs |       2.48 ms |
 | `day-08-go-v1`     | O(K · log log P)      | O(K · log log P)      | O(K)            |        292 ns |        542 ns |
+| `day-09-rust-v1`   | O(C · S), worst O(C²) | O(C · S), worst O(C²) | O(C)            |       1.23 ms |       4.55 ms |
 
 The symbols mean different things per day:
 
@@ -59,6 +61,7 @@ The symbols mean different things per day:
 - **Day 6:** V is the light count and M the size of the ID range.
 - **Day 7:** R is the rule count, N the number of distinct names, and D the depth of the longest dependency chain.
 - **Day 8:** K is the password length and P the password's end position.
+- **Day 9:** C is the cell count and S the number of sweeps over the grid until nothing changes.
 
 ## Getting started
 

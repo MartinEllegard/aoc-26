@@ -112,6 +112,18 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | `day-08-go-v1` | 542 ns | 1.00× | 459 ns | 562 ns ± 432 ns | 750 ns | 99900 | 4.34 MiB | 2.00 ms ± 807 µs |
 
+## Day 09, part 1
+
+| Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
+|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `day-09-rust-v1` | 1.23 ms | 1.00× | 1.17 ms | 1.23 ms ± 36.5 µs | 1.36 ms | 725 | 192 KiB | 3.08 ms ± 239 µs |
+
+## Day 09, part 2
+
+| Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
+|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `day-09-rust-v1` | 4.55 ms | 1.00× | 4.48 ms | 4.62 ms ± 137 µs | 5.05 ms | 195 | 224 KiB | 6.54 ms ± 365 µs |
+
 ## Runs
 
 - `day-01-rust-v1`: benchmarked 2026-12-07 on Apple M3 Pro, macOS 27.2 (arm64), commit 73bf482
@@ -129,3 +141,4 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 - `day-06-rust-v2`: benchmarked 2026-12-07 on Apple M3 Pro, macOS 27.2 (arm64), commit 73bf482
 - `day-07-rust-v1`: benchmarked 2026-12-08 on Apple M3 Pro, macOS 27.2 (arm64), commit f302a40 (dirty)
 - `day-08-go-v1`: benchmarked 2026-12-08 on Apple M3 Pro, macOS 27.2 (arm64), commit 4a2c91c (dirty)
+- `day-09-rust-v1`: benchmarked 2026-12-09 on Apple M3 Pro, macOS 27.2 (arm64), commit 1f93cb2 (dirty)
