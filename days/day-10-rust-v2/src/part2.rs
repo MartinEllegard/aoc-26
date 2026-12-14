@@ -1,11 +1,33 @@
 use std::{
-    cmp::Reverse,
-    collections::{BinaryHeap, HashMap, VecDeque},
+    collections::{HashMap, VecDeque},
+    hash::BuildHasherDefault,
 };
 
 use crate::shared::{parse, robots, shelter_distances, Region, WALL};
 
 const NO_LOCAL: u16 = u16::MAX;
+
+/// Found on google...
+/// Something derived from the golded ration that i can't be bothered reading about at this hour
+const HASHER_MAGIC_NUMBER: u64 = 0x9E37_79B9_7F4A_7C15;
+
+#[derive(Default)]
+struct StateHasher(u64);
+
+impl std::hash::Hasher for StateHasher {
+    fn write(&mut self, _: &[u8]) {
+        unreachable!("only u64 keys")
+    }
+    fn write_u64(&mut self, x: u64) {
+        let h = x.wrapping_mul(HASHER_MAGIC_NUMBER);
+        self.0 = h ^ (h >> 32);
+    }
+    fn finish(&self) -> u64 {
+        self.0
+    }
+}
+
+type StateMap = HashMap<u64, u32, BuildHasherDefault<StateHasher>>;
 
 /// Create a pocket for each robot
 struct Pocket {
@@ -26,35 +48,44 @@ pub fn process(input: &str) -> String {
 fn region_cost(region: &Region) -> Option<u64> {
     let pockets = build_pockets(region);
     let start: u64 = 0; // every robot starts at local index 0
-    let mut best: HashMap<u64, u32> = HashMap::new();
-    let mut heap: BinaryHeap<Reverse<(u32, Reverse<u32>, u64)>> = BinaryHeap::new();
+    let mut buckets: Vec<Vec<(u64, u32)>> = Vec::new(); // buckets[f] = (state, g)
+    let mut best: StateMap = HashMap::with_hasher(BuildHasherDefault::<StateHasher>::new());
+    let mut f = heuristic(&pockets, start) as usize;
 
     best.insert(start, 0);
-    heap.push(Reverse((heuristic(&pockets, start), Reverse(0), start)));
+    push(&mut buckets, f, (start, 0));
 
-    while let Some(Reverse((_, Reverse(g), state))) = heap.pop() {
-        if heuristic(&pockets, state) == 0 {
-            return Some(u64::from(g));
-        }
+    while f < buckets.len() {
+        while let Some((state, g)) = buckets[f].pop() {
+            if heuristic(&pockets, state) == 0 {
+                return Some(u64::from(g));
+            }
 
-        if g > best[&state] {
-            continue;
-        }
+            if g > best[&state] {
+                continue;
+            }
 
-        for direction in 0..4 {
-            let next = step(&pockets, state, direction);
-            let g_next = g + 1;
-            if best.get(&next).is_none_or(|&old| g_next < old) {
-                best.insert(next, g_next);
-                heap.push(Reverse((
-                    g_next + heuristic(&pockets, next),
-                    Reverse(g_next),
-                    next,
-                )));
+            for direction in 0..4 {
+                let next = step(&pockets, state, direction);
+                let g_next = g + 1;
+                if best.get(&next).is_none_or(|&old| g_next < old) {
+                    best.insert(next, g_next);
+                    let f_next = (g_next + heuristic(&pockets, next)) as usize;
+                    push(&mut buckets, f_next, (next, g_next));
+                }
             }
         }
+        f += 1;
     }
     None
+}
+
+/// Add a entry to the bucket[f]
+fn push(buckets: &mut Vec<Vec<(u64, u32)>>, f: usize, entry: (u64, u32)) {
+    if buckets.len() <= f {
+        buckets.resize_with(f + 1, Vec::new);
+    }
+    buckets[f].push(entry);
 }
 
 /// One pocket per robot, each with its own slice of bits in the packed state.
