@@ -128,15 +128,15 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 
 | Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `day-10-rust-v1` | 33.0 µs | 1.00× | 30.6 µs | 32.8 µs ± 2.92 µs | 45.1 µs | 30275 | 800 KiB | 1.54 ms ± 60.5 µs |
-| 2 | `day-10-rust-v2` | 33.0 µs | 1.00× | 30.7 µs | 32.6 µs ± 2.09 µs | 42.5 µs | 30440 | 704 KiB | 1.56 ms ± 86.5 µs |
+| 1 | `day-10-rust-v2` | 31.6 µs | 1.00× | 31.2 µs | 32.5 µs ± 2.57 µs | 45.7 µs | 30517 | 688 KiB | 1.56 ms ± 86.1 µs |
+| 2 | `day-10-rust-v1` | 33.0 µs | 1.05× | 30.6 µs | 32.8 µs ± 2.92 µs | 45.1 µs | 30275 | 800 KiB | 1.54 ms ± 60.5 µs |
 
 ## Day 10, part 2
 
 | Rank | Solution | Median | ×fastest | Min | Mean ± σ | p99 | Iterations | Peak RSS Δ | Wall (hyperfine) |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `day-10-rust-v2` | 79.2 ms | 1.00× | 77.3 ms | 79.1 ms ± 1.41 ms | 81.2 ms | 12 | 21.8 MiB | 82.1 ms ± 1.68 ms |
-| 2 | `day-10-rust-v1` | 102 ms | 1.29× | 100 ms | 103 ms ± 2.71 ms | 108 ms | 9 | 31.0 MiB | 107 ms ± 2.07 ms |
+| 1 | `day-10-rust-v2` | 36.9 ms | 1.00× | 36.7 ms | 37.6 ms ± 1.69 ms | 43.7 ms | 25 | 5.33 MiB | 39.0 ms ± 407 µs |
+| 2 | `day-10-rust-v1` | 102 ms | 2.78× | 100 ms | 103 ms ± 2.71 ms | 108 ms | 9 | 31.0 MiB | 107 ms ± 2.07 ms |
 
 ## Runs
 
@@ -157,4 +157,4 @@ Generated from `benchmarks.json` by `just bench <day>` / `just bench-all` / `jus
 - `day-08-go-v1`: benchmarked 2026-12-08 on Apple M3 Pro, macOS 27.2 (arm64), commit 4a2c91c (dirty)
 - `day-09-rust-v1`: benchmarked 2026-12-09 on Apple M3 Pro, macOS 27.2 (arm64), commit 1f93cb2 (dirty)
 - `day-10-rust-v1`: benchmarked 2026-12-14 on Apple M3 Pro, macOS 27.2 (arm64), commit 3f09118 (dirty)
-- `day-10-rust-v2`: benchmarked 2026-12-14 on Apple M3 Pro, macOS 27.2 (arm64), commit 0631dca (dirty)
+- `day-10-rust-v2`: benchmarked 2026-12-14 on Apple M3 Pro, macOS 27.2 (arm64), commit 660abc7 (dirty)
